@@ -1932,7 +1932,7 @@ export function MiraStage({
           // t=11 (5,090 vs 5,268) dan t=13 (5,567 vs 5,853), sedangkan t≤10 tidak tersentuh (gerbang 10,2).
           // 1,1 lebih baik di torso t=13 tetapi kalah di t=11 (5,172) → dipilih 0,8.
           const bgK = tune('bg', 2.0 - 0.5 * xs(t, 5.8, 7.2) - tune('blt', 0.8) * xs(t, 10.2, 10.6) + kabut)
-          gl.uniform1f(U(P.comp, 'e0Intensity'), bloomOn ? 0.9 * tune('bb', 0.9) * (1 + 1.6 * qSurge * tune('bq', 0.85)) * bgK : 0)
+          gl.uniform1f(U(P.comp, 'e0Intensity'), bloomOn ? 0.9 * tune('bb', 1.5) * (1 + 1.6 * qSurge * tune('bq', 0.85)) * bgK : 0)
           gl.uniform1f(U(P.comp, 'e0BlendOpacity'), 1)
           gl.uniform1f(U(P.comp, 'uGamma'), tune('gm', 1))
           // P12/B1: permukaan badan — siluet (texOccl) dipakai sebagai penutup latar + penyala citra

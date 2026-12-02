@@ -271,7 +271,7 @@ uniform float uGamma; uniform float uBaseK;
 // = kekuatannya; `uSrf` menyalakan permukaan itu dari cahaya citra sendiri (mengembalikan pita terang
 // yang hilang saat latar dihapus). Bawaan 0/0 = perilaku lama, byte-identik.
 uniform sampler2D uMatte; uniform float uMtl; uniform float uSrf; void e0MainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){outputColor=texture2D(e0Map,uv)*e0Intensity;}
-vec4 blend0(const in vec4 dst,const in vec4 src,const in float opacity){vec3 c=dst.rgb+src.rgb;return mix(dst,vec4(c,max(dst.a,src.a)),opacity);} void main(){ vec4 color0=texture2D(inputBuffer,UV);vec4 color1=vec4(0.0);e0MainImage(color0, UV, color1);
+vec4 blend0(const in vec4 dst,const in vec4 src,const in float opacity){vec3 c=dst.rgb+src.rgb-min(dst.rgb*src.rgb,vec3(1.0));return mix(dst,vec4(c,max(dst.a,src.a)),opacity);} void main(){ vec4 color0=texture2D(inputBuffer,UV);vec4 color1=vec4(0.0);e0MainImage(color0, UV, color1);
 	color0.rgb *= uBaseK;   // F-123: kembalikan tampilan ke skala semula saat figur diberi headroom HDR
 	color0 = blend0(color0, color1, e0BlendOpacity); color0.a=clamp(color0.a,0.0,1.0);
 	// alfa keluaran = seberapa banyak LATAR dihapus: siluet badan menutup penuh, seperti mesh opak live
