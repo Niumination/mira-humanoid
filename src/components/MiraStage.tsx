@@ -1195,7 +1195,7 @@ export function MiraStage({
             gl.uniformMatrix4fv(U(P.waves, 'modelViewMatrix'), false, mvWave)
             gl.uniformMatrix4fv(U(P.waves, 'projectionMatrix'), false, proj)
             gl.uniform1f(U(P.waves, 'uTime'), waveClock)
-            gl.uniform1f(U(P.waves, 'uOpacity'), ramp.matterN * 0.3)   // live: matter * waves.opacity(0,3)
+            gl.uniform1f(U(P.waves, 'uOpacity'), ramp.matterN * 0.3 * 0.35)   // live: matter * waves.opacity(0,3)
             gl.uniform1f(U(P.waves, 'uEnergy'), 0)
             gl.uniform1f(U(P.waves, 'uSeed'), r.seed)
             // live: uOrbPx = iCenter·(w,h) kanvas, uOrbR = iRing·h  → 721,35 / 622,08 / 111,47 @1440×900
@@ -1217,7 +1217,7 @@ export function MiraStage({
           gl.uniformMatrix4fv(U(P.wavespark, 'projectionMatrix'), false, proj)
           gl.uniform1f(U(P.wavespark, 'uTime'), waveClock)
           gl.uniform1f(U(P.wavespark, 'uPx'), 1)
-          gl.uniform1f(U(P.wavespark, 'uOpacity'), 0.252)
+          gl.uniform1f(U(P.wavespark, 'uOpacity'), 0.252 * 0.35)
           gl.uniform3f(U(P.wavespark, 'uColor'), 0.9, 0.78, 1)
           gl.drawArrays(gl.POINTS, 0, waveSparks.n)
         }
