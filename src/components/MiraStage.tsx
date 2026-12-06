@@ -1393,6 +1393,11 @@ export function MiraStage({
           // Jadi: penuh saat ignition (helai ikut menyala) lalu diredupkan sesudahnya (gerbang t>=8,6).
           const stgK = 1 - tune('stgd', 0.7) * xs(t, tune('stgs', 8.6), tune('stge', 9.6))
           gl.uniform1f(U(P.strands, 'uGain'), tune('fg', 1.15) * tune('hg', 1) * tune('stg', 1) * Math.max(0, stgK))
+          // P68M: local strand correction ramps in after the idle transition.
+          const idleMaskK = xs(t, 9.6, 10.0)
+          const stlK = 1 + (0.5 - 1) * idleMaskK
+          gl.uniform2f(U(P.strands, 'uViewport'), pw, ph)
+          gl.uniform1f(U(P.strands, 'uLocalGain'), stlK)
           gl.uniform1f(U(P.strands, 'uOn'), 1)
           gl.uniform4f(U(P.strands, 'uReveal'), reveal[0], reveal[1], reveal[2], reveal[3])
           gl.uniform1f(U(P.strands, 'uBT'), t)

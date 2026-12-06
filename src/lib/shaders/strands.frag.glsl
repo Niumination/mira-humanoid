@@ -78,6 +78,8 @@ float luminance( const in vec3 rgb ) {
   }
 
   uniform float uBT, uUp, uSide;
+  uniform float uLocalGain;
+  uniform vec2 uViewport;
   float hairT(vec2 q) { return revealAt(q - vec2(uSide, uUp)); }
   vec3 built(vec3 c, vec2 q) {
     float t = hairT(q), age = uBT - t;
@@ -96,5 +98,15 @@ float luminance( const in vec3 rgb ) {
     pulse *= pulse * step(0.55, fract(vSeed * 23.0)) * uPulse * colouredAt(vRest);
     c = built(c, vRest);
     c += (c + vec3(0.25, 0.12, 0.35)) * pulse * 2.2;
-    gl_FragColor = vec4(c * uGain * uOn, 1.0);
+    float maskY = smoothstep(520.0, 535.0, vRest.y) * (1.0 - smoothstep(724.0, 739.0, vRest.y));
+    float maskL = smoothstep(357.0, 369.0, vRest.x) * (1.0 - smoothstep(487.0, 499.0, vRest.x));
+    float maskR = smoothstep(890.0, 902.0, vRest.x) * (1.0 - smoothstep(971.0, 983.0, vRest.x));
+    float sourceMask = maskY * max(maskL, maskR);
+    vec2 screenPx = gl_FragCoord.xy * vec2(1440.0, 900.0) / uViewport;
+    float screenY = 900.0 - screenPx.y;
+    float screenYMask = smoothstep(360.0, 370.0, screenY) * (1.0 - smoothstep(485.0, 495.0, screenY));
+    float screenL = smoothstep(494.0, 504.0, screenPx.x) * (1.0 - smoothstep(597.0, 607.0, screenPx.x));
+    float localMask = sourceMask * screenYMask * screenL;
+    float localGain = mix(1.0, uLocalGain, localMask);
+    gl_FragColor = vec4(c * uGain * uOn * localGain, 1.0);
   }
