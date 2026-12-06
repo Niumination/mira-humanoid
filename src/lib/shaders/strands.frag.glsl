@@ -106,7 +106,18 @@ float luminance( const in vec3 rgb ) {
     float screenY = 900.0 - screenPx.y;
     float screenYMask = smoothstep(360.0, 370.0, screenY) * (1.0 - smoothstep(485.0, 495.0, screenY));
     float screenL = smoothstep(494.0, 504.0, screenPx.x) * (1.0 - smoothstep(597.0, 607.0, screenPx.x));
-    float localMask = sourceMask * screenYMask * screenL;
+    // P69M: remap the local strand window for portrait canvases; coordinates use the 1440x900 reference space.
+    float maskAspect = uViewport.x / uViewport.y;
+    float phoneTabletMix = smoothstep(0.462, 0.75, maskAspect);
+    float portraitYStart = mix(580.0, 400.0, phoneTabletMix);
+    float portraitYEnd = mix(690.0, 525.0, phoneTabletMix);
+    float portraitYMask = smoothstep(portraitYStart, portraitYStart + 10.0, screenY)
+      * (1.0 - smoothstep(portraitYEnd - 10.0, portraitYEnd, screenY));
+    float portraitXMask = smoothstep(320.0, 330.0, screenPx.x)
+      * (1.0 - smoothstep(490.0, 500.0, screenPx.x));
+    float portraitMix = 1.0 - smoothstep(0.75, 0.85, maskAspect);
+    float localMask = sourceMask * mix(screenYMask, portraitYMask, portraitMix)
+      * mix(screenL, portraitXMask, portraitMix);
     float localGain = mix(1.0, uLocalGain, localMask);
     gl_FragColor = vec4(c * uGain * uOn * localGain, 1.0);
   }
