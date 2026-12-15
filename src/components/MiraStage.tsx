@@ -1311,7 +1311,7 @@ export function MiraStage({
         gl.uniformMatrix4fv(U(P.pic, 'modelViewMatrix'), false, quadMv())
         gl.uniformMatrix4fv(U(P.pic, 'projectionMatrix'), false, proj)
         gl.uniform1f(U(P.pic, 'uFill'), 1)
-        gl.uniform1f(U(P.pic, 'uGain'), Ee.bright * bGlow * tune('fg', 1.15) * tune('pg', 1) * tune('hg', 1) * tune('obk', 1))
+        gl.uniform1f(U(P.pic, 'uGain'), Ee.bright * bGlow * tune('fg', 1.15) * tune('pg', 1) * tune('hg', 1) * tune('obk', 1) * 0.916)
         // F-143: lengkung tonal gambar. Disapu pada 12 fase (0,3 … 13): `pgg` 1,25 menurunkan MAE
         // pada SEMUA fase sesudah ignition (t=8: 5,89→5,53 · 10: 6,79→5,16 · 11: 6,91→4,94 ·
         // 11,5: 7,42→5,43 · 12: 7,28→5,16 · 13: 7,96→5,88) dan tidak menyentuh fase sebelum ignition
