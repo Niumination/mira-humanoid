@@ -1,0 +1,33 @@
+{
+  "when": "2026-12-17T17:11:40.460Z",
+  "build": "http://127.0.0.1:8804",
+  "recover_limit_ms": 5000,
+  "stability": {
+    "sec": 150.08,
+    "errs": [],
+    "frames0": 57,
+    "frames": 167,
+    "err": null,
+    "lost": false,
+    "ok": true
+  },
+  "recovery_auto": {
+    "query": "auto=1",
+    "recoveredMs": 1433,
+    "frames0": 17,
+    "frames": 69,
+    "err": null,
+    "errs": [],
+    "ok": true
+  },
+  "recovery_t115": {
+    "query": "auto=1&t=11.5",
+    "recoveredMs": 1218.5999994277954,
+    "frames0": 21,
+    "frames": 75,
+    "err": null,
+    "errs": [],
+    "ok": true
+  },
+  "ok": true
+}

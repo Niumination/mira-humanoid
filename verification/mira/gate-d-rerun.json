@@ -1,0 +1,52 @@
+{
+  "when": "2026-12-17T18:23:36.562Z",
+  "build": "http://127.0.0.1:8804",
+  "live": "https://mira-humanoid.vercel.app/",
+  "ok": true,
+  "pass": 7,
+  "total": 7,
+  "rows": [
+    {
+      "id": "D5",
+      "name": "reproduktibilitas @t=8 (kita vs live)",
+      "ok": true,
+      "detail": "kita MAE 0.2957 (35337 px) · live MAE 0.6394 (104178 px)"
+    },
+    {
+      "id": "D5",
+      "name": "reproduktibilitas @t=11.5 (kita vs live)",
+      "ok": true,
+      "detail": "kita MAE 0.2437 (24841 px) · live MAE 0.3952 (47615 px)"
+    },
+    {
+      "id": "D6",
+      "name": "tanpa seam buatan (lonjakan baris ≤ live)",
+      "ok": true,
+      "detail": "kita rasio 1.52 (baris 546, 9.31 vs lokal 6.13) · live 1.44 (baris 529)"
+    },
+    {
+      "id": "D7",
+      "name": "fps di lingkungan yang sama (kita ≥ 0,8× live)",
+      "ok": true,
+      "detail": "kita 2.68 fps (31 frame/11.6 s) · live 1.77 fps"
+    },
+    {
+      "id": "D8",
+      "name": "stabil 120 s (tanpa error, konteks hidup, frame bertambah)",
+      "ok": true,
+      "detail": "frame 9 → 169 · konteks hilang=false · err=0 · jam 3.19"
+    },
+    {
+      "id": "D9",
+      "name": "viewport 390×844: reproduktif (korelasi vs live hanya dilaporkan)",
+      "ok": true,
+      "detail": "kita reproduktif MAE 0.3588 · live 1.3230 · korelasi profil 0.9936 (dilaporkan, tidak digerbang) · MAE 8.83 (terang: kita 42.3 vs live 40.6)"
+    },
+    {
+      "id": "D9",
+      "name": "viewport 414×896: reproduktif (korelasi vs live hanya dilaporkan)",
+      "ok": true,
+      "detail": "kita reproduktif MAE 0.9960 · live 1.2591 · korelasi profil 0.9940 (dilaporkan, tidak digerbang) · MAE 8.65 (terang: kita 42.0 vs live 40.3)"
+    }
+  ]
+}
