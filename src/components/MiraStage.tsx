@@ -271,6 +271,25 @@ export function MiraStage({
     hairImg.src = '/humanoid/mira-hair-v1.webp'
     hairImg.onerror = () => onError?.('asset-hair')
 
+    // E4 (ketahanan): kehilangan konteks WebGL dipantau di sini, sekali per effect — bukan per run(),
+    // supaya init pertama dan re-init pasca-pemulihan lewat jalur yang sama tanpa listener dobel.
+    let ctxRecovered = false
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault() // wajib agar webglcontextrestored terpicot
+      ;(window as any).__MIRA_CTX_LOST_AT = performance.now()
+      ;(window as any).__MIRA_CTX_RECOVERED = false
+      ctxRecovered = false
+    })
+    canvas.addEventListener('webglcontextrestored', () => {
+      if (dead) return
+      // re-init satu jalur: hentikan loop lama, jalankan run() ulang (membangun semua resource GL dari nol)
+      dead = false
+      cancelAnimationFrame(raf)
+      ctxRecovered = true
+      run()
+      ;(window as any).__MIRA_CTX_RECOVERED = true
+    })
+
     const run = () => {
       if (dead || !img.width) return
       // three.js WebGLRenderer default: alpha true + premultipliedAlpha true. Dengan false, warna additive di
