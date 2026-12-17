@@ -30,7 +30,15 @@ rencana ini; aset sudah lulus Gerbang E (provenance: salinan_verbatim = 0).
 
 ## Fase
 
-### R1a — E4 Ketahanan (termurah, bukti otomatis)
+### R1a — E4 Ketahanan ✅ SELESAI 17 Des (commit e41363f + 0e8a85d)
+- Angka final: stabilitas 120 s PASS (0 pageerror, `__MIRA_ERR` null, frame 9→169, konteks hidup);
+  pemulihan konteks **1,43 s** (auto=1) dan **1,22 s** (?t=11.5) — ambang ≤5 s; tanpa reload.
+- Gate-d rerun **7/7 PASS** tanpa regresi (D5 MAE 0,30/0,24 · D6 rasio 1,52 · D7 2,68 fps ·
+  D8 PASS · D9 0,36/1,00). Bundel `index-D4nujNI0.js` 131,22 kB gzip.
+- Bukti: `verification/p15/e4-ketahanan.json`, `verification/mira/gate-d-rerun.json`.
+- Catatan eksekusi: Playwright `page.screenshot` tidak stabil di SwiftShader+GL beranimasi
+  (menunggu kestabilan yang tak tercapai) — gate-d dijalankan via CDP `Page.captureScreenshot`
+  langsung (stabil, 3/3); numpy gate-d dipanggil via python3.12.
 - Harness `tools/uji-ketahanan.mjs` (Playwright): sesi 120 s tanpa pageerror; lalu
   `Page.captureSnapshot`-style trigger → destroy WebGL context (simulate context-lost) →
   assert aplikasi memulihkan render ≤ 5 s tanpa reload.
