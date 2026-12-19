@@ -27,7 +27,7 @@ export const AVATAR_PRESETS: Record<string, AvatarPreset> = {
   donghua: {
     id: 'donghua',
     idlePlate: '/humanoid/donghua-idle-v1.webp',
-    hairPlate: null,
+    hairPlate: '/humanoid/donghua-hair-v1.webp',
   },
 }
 

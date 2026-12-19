@@ -265,11 +265,13 @@ export function MiraStage({
     let raf = 0
     const img = new Image()
     img.decoding = 'async'
-    img.src = presetFromLocation().idlePlate
+    const preset = presetFromLocation()
+    img.src = preset.idlePlate
     img.onerror = () => onError?.('asset')
     const hairImg = new Image()      // citra rambut (kursi materi hairSeats + tekstur kuad rambut)
     hairImg.decoding = 'async'
-    hairImg.src = '/humanoid/mira-hair-v1.webp'
+    // preset tanpa plate rambut sendiri → tanpa pass rambut Mira (hindari bayangan Mira di belakang figur lain)
+    hairImg.src = preset.hairPlate ?? ''
     hairImg.onerror = () => onError?.('asset-hair')
 
     // E4 (ketahanan): kehilangan konteks WebGL dipantau di sini, sekali per effect — bukan per run(),
