@@ -1,0 +1,19 @@
+{
+  "tanggal": "2026-12-19",
+  "metode": "Playwright chromium swiftshader, viewport 390x844, scene t=11.5",
+  "donghua": {
+    "url": "/?avatar=donghua&t=11.5",
+    "extractor": "40 inner lines (28 white / 5 violet / 7 gold), 2137 dust",
+    "render": "/tmp/preset-donghua.png",
+    "figur": "saintess half-body front-facing, mahkota emas, rambut violet mengalir"
+  },
+  "mira": {
+    "url": "/?t=11.5 (default)",
+    "extractor": "3 outline + 74 inner lines (22 white / 30 violet / 25 gold), 3873 dust",
+    "render": "/tmp/preset-mira.png",
+    "figur": "MIRA asli tidak berubah"
+  },
+  "regresi_default": "lulus — default tanpa param tetap MIRA 74 garis identik",
+  "determinisme": "generator SEED=20261220: 2x run → sha identik 1f320535bfd958d6",
+  "tsc": "npx tsc -p tsconfig.json --noEmit exit 0"
+}

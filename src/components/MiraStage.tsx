@@ -62,6 +62,7 @@ import fieldFrag from '../lib/shaders/field.frag.glsl?raw'
 import spriteVert from '../lib/shaders/sprite.vert.glsl?raw'
 import spriteFrag from '../lib/shaders/sprite.frag.glsl?raw'
 import { extractLines } from '../lib/miraLines'
+import { presetFromLocation } from '../lib/avatarPresets'
 import { buildHead } from '../lib/miraHead'
 import { buildPicturePoints, quadGeometry, spriteGeometry } from '../lib/miraPicture'
 import { buildWireMesh, pictureToWire } from '../lib/miraWire'
@@ -264,7 +265,7 @@ export function MiraStage({
     let raf = 0
     const img = new Image()
     img.decoding = 'async'
-    img.src = '/humanoid/mira-idle-v1.webp'
+    img.src = presetFromLocation().idlePlate
     img.onerror = () => onError?.('asset')
     const hairImg = new Image()      // citra rambut (kursi materi hairSeats + tekstur kuad rambut)
     hairImg.decoding = 'async'
